@@ -16,24 +16,21 @@ final class PairingManager {
     
     // MARK: Lifecycle
     
-    init(sessionCode: String, clientId: String, templatesBaseUrl: String, countryCode: String, language: String, appearance: NamiSdkConfig.Appearance, measurementSystem: NamiSdkConfig.MeasurementSystem, topologyRoomsSupported: Bool, onError: @escaping (Error) -> Void) throws {
+    /// Activates the supplied session and prepares the SDK using the selected configuration.
+    /// - Parameters:
+    ///   - sessionCode: Session code issued by the partner application.
+    ///   - config: SDK settings assembled from the session-code form.
+    ///   - onError: Callback for SDK errors.
+    init(sessionCode: String, config: NamiSdkConfig, onError: @escaping (Error) -> Void) throws {
         self.sessionCode = sessionCode
-        self.clientId = clientId
-        self.templatesBaseUrl = templatesBaseUrl
-        self.countryCode = countryCode
-        self.language = language
-        self.appearance = appearance
-        self.measurementSystem = measurementSystem
+        self.clientId = config.clientId
+        self.templatesBaseUrl = config.baseURL.absoluteString
+        self.countryCode = config.countryCode
+        self.language = config.language
+        self.appearance = config.appearance
+        self.measurementSystem = config.measurementSystem
         self.onErrorCallback = onError
-        self.config = NamiSdkConfig(
-            baseURL: URL(string: templatesBaseUrl)!,
-            countryCode: countryCode,
-            measurementSystem: measurementSystem,
-            clientId: clientId,
-            language: language,
-            appearance: appearance,
-            topologyRoomsSupported: topologyRoomsSupported
-        )
+        self.config = config
 
         self.session = try Self.activateSession(code: sessionCode).get()
 

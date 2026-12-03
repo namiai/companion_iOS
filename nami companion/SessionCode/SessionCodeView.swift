@@ -66,6 +66,7 @@ struct SessionCodeView: View {
                         Text("\(NamiSdkConfig.MeasurementSystem.metric)").tag(NamiSdkConfig.MeasurementSystem.metric)
                         Text("\(NamiSdkConfig.MeasurementSystem.imperial)").tag(NamiSdkConfig.MeasurementSystem.imperial)
                     }
+                    Toggle("Topology Zones Supported", isOn: $viewModel.state.topologyZonesSupported)
                     Toggle("Topology Rooms Supported", isOn: $viewModel.state.topologyRoomsSupported)
                 }
                 Button("Confirm") {

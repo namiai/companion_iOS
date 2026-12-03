@@ -23,16 +23,31 @@ final class SessionCodeViewModel: ObservableObject {
     struct State {
         var sessionCode: String = ""
         var clientId: String = "nami_dev"
-        // SDK 5.5.x goes with the v0.16.0 precompiled DivKit layouts.
-        var baseUrl: String = "https://mobile-screens.nami.surf/divkit/v0.16.0/precompiled_layouts"
+        // SDK 5.6.x goes with the v0.17.0 precompiled DivKit layouts.
+        var baseUrl: String = "https://mobile-screens.nami.surf/divkit/v0.17.0/precompiled_layouts"
         var countryCode: String = "us"
         var language: String = "en-US"
         var appearance: NamiSdkConfig.Appearance = .system
         var measurementSystem: NamiSdkConfig.MeasurementSystem = .metric
+        var topologyZonesSupported: Bool = true
         var topologyRoomsSupported: Bool = false
         var buttonTapped = false
         var error: CompanionError? = nil 
         
+        /// Builds the SDK configuration from the current form values without activating a session.
+        var sdkConfig: NamiSdkConfig {
+            NamiSdkConfig(
+                baseURL: URL(string: baseUrl)!,
+                countryCode: countryCode,
+                measurementSystem: measurementSystem,
+                clientId: clientId,
+                language: language,
+                appearance: appearance,
+                topologyZonesSupported: topologyZonesSupported,
+                topologyRoomsSupported: topologyRoomsSupported
+            )
+        }
+
         var disableButton: Bool {
             buttonTapped ||
             sessionCode.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -48,19 +63,15 @@ final class SessionCodeViewModel: ObservableObject {
     func clearError() {
         self.state.error = nil
     }
-    func confirmTapped(onError: @escaping () -> ()) {
+    /// Initializes the SDK with the current form settings, then advances or reports failure.
+    /// - Parameter onError: Called after initialization fails so the view can display its error.
+    func confirmTapped(onError: @escaping () -> Void) -> Void {
         self.state.buttonTapped = true
         DispatchQueue(label: "PairingInitializingQueue", qos: .default).async { [unowned self] in
             do {
                 let pairingManager = try PairingManager(
                     sessionCode: state.sessionCode, 
-                    clientId: state.clientId,
-                    templatesBaseUrl: state.baseUrl,
-                    countryCode: state.countryCode,
-                    language: state.language,
-                    appearance: state.appearance,
-                    measurementSystem: state.measurementSystem,
-                    topologyRoomsSupported: state.topologyRoomsSupported,
+                    config: state.sdkConfig,
                     onError: { error in
                         DispatchQueue.main.async {
                             self.state.error = CompanionError(error: error, detailedMessage: error.localizedDescription)
