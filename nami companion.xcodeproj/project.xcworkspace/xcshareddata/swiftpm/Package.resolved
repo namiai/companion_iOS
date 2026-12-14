@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/namiai/NamiPairing_iOS.git",
       "state" : {
-        "revision" : "e69872344d213d9026537c5fbcd3b9c1d4ae8388",
-        "version" : "5.6.2"
+        "revision" : "48c1708ecee4cc04351a61753b5d14bab1deee59",
+        "version" : "5.6.3"
       }
     }
   ],

@@ -16,7 +16,7 @@ Command-line build for the simulator:
 xcodebuild build -project "nami companion.xcodeproj" -scheme "nami companion" -destination "generic/platform=iOS Simulator" CODE_SIGNING_ALLOWED=NO
 ```
 
-*Note:* The demo app consumes the `NamiPairing` product of the [`NamiPairing_iOS`](https://github.com/namiai/NamiPairing_iOS) Swift package, pinned to the exact version `5.6.1`. It always builds against a published release, never against a local framework.
+*Note:* The demo app consumes the `NamiPairing` product of the [`NamiPairing_iOS`](https://github.com/namiai/NamiPairing_iOS) Swift package, pinned to the exact version `5.6.3`. It always builds against a published release, never against a local framework.
 
 ## Tests
 
@@ -66,7 +66,7 @@ The following steps illustrate how a third-party application integrates the Nami
 
 Add the SDK via Swift Package Manager (SPM) using the distribution repository:
 * **URL:** `https://github.com/namiai/NamiPairing_iOS.git`
-* **Version:** `5.6.0` or later for `topologyZonesSupported`, `5.5.0` or later for `with(entityID:partnerID:)`; this demo pins exactly `5.6.1`
+* **Version:** `5.6.0` or later for `topologyZonesSupported`, `5.5.0` or later for `with(entityID:partnerID:)`; this demo pins exactly `5.6.3`
 
 ### 2. Import the Frameworks
 
